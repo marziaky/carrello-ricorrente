@@ -266,3 +266,6 @@
 .riepilogo__corpo .novita { flex: 1 0 auto; min-width: 0; }
 .novita__scorri { scrollbar-width: none; }
 .novita__scorri::-webkit-scrollbar { display: none; }
+
+/* Da icona Home (iOS) iOS sfuma la fascia sotto la barra di stato: la testata scende di 8px per non finirci dentro */
+@media (display-mode: standalone) { .appbar { padding-top: calc(var(--safe-top) + 8px); } }
