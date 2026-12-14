@@ -4,7 +4,7 @@
    su desktop una cornice iPhone 390 × 844 centrata, con barra di stato 9:41 e indicatore home */
 #app { height: 100dvh; overflow: hidden; background: var(--color-bg); display: flex; flex-direction: column; }
 .dispositivo__stato, .dispositivo__home { display: none; }
-@media (min-width: 500px) {
+@media (min-width: 500px) and (hover: hover) and (pointer: fine) {
   :root { --safe-bottom: 34px; } /* lo spazio dell'indicatore home, come su iPhone */
   body { min-height: 100dvh; display: flex; padding: var(--space-5) var(--space-3); background: var(--color-page); }
   .dispositivo {
@@ -180,13 +180,13 @@
 .sheet[open] { animation: sheet-sale var(--duration-base) ease-out; }
 .sheet::backdrop { background: rgb(0 0 0 / 0.4); }
 @keyframes sheet-sale { from { transform: translateY(100%); } }
-@media (min-width: 500px) {
+@media (min-width: 500px) and (hover: hover) and (pointer: fine) {
   /* lo sheet sale dal fondo della cornice e ne segue gli angoli arrotondati (52px = 56 della cornice − 4 di bordo) */
   .sheet { max-height: 760px; margin-bottom: max(0px, calc((100dvh - 852px) / 2 + 4px)); border-radius: var(--radius-md) var(--radius-md) 52px 52px; }
 }
 /* Review 4: la sheet di confronto del simile in offerta: senza padding, angoli alti 30px (Figma) */
 .sheet--confronto { padding: 0 0 var(--space-4); border-radius: 30px 30px 0 0; }
-@media (min-width: 500px) { .sheet--confronto { border-radius: 30px 30px 52px 52px; } }
+@media (min-width: 500px) and (hover: hover) and (pointer: fine) { .sheet--confronto { border-radius: 30px 30px 52px 52px; } }
 /* Review 4: "Sostituisci prodotto" a pagina intera, senza padding: la testa e la lista arrivano ai bordi */
 .sheet--sostituto { padding: 0; }
 
@@ -204,7 +204,7 @@
 .sheet--pagina[open] { animation: pagina-entra var(--duration-base) ease-out; }
 .sheet--pagina::backdrop { background: none; }
 @keyframes pagina-entra { from { transform: translateX(100%); clip-path: inset(0 100% 0 0); } }
-@media (min-width: 500px) {
+@media (min-width: 500px) and (hover: hover) and (pointer: fine) {
   .sheet--pagina {
     width: 390px;
     height: calc(844px - 47px);
