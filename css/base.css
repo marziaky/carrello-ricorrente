@@ -1,0 +1,109 @@
+/* Fondamenta della UI: i token vengono da instructions/design.md. Nessun colore, raggio o ombra scritto a mano fuori da qui. */
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../assets/fonts/montserrat-latin.woff2) format("woff2"); /* OFL, vedi assets/fonts/OFL.txt */
+}
+
+:root {
+  /* Palette (design.md): campionata dagli screenshot di Esselunga a casa; contrasti misurati */
+  --color-page: #f7f7f7;          /* fondo delle schermate */
+  --color-bg: #ffffff;            /* card, righe prodotto, testata, sheet */
+  --color-quantita: #e8edf1;      /* pillola della quantità nella card */
+  --color-surface: #e7edf0;       /* fascia del totale e del conteggio */
+  --color-suggest: #e7ecfa;       /* sezione suggerimenti ("Potrebbe interessarti") */
+  --color-text: #08315d;          /* blu notte: tutto il testo, titoli e link */
+  --color-muted: #6b6b6b;         /* prezzo al kg, motivi; #757575 dell'app non passa sul fondo grigio */
+  --color-primary: #0a2b53;       /* pulsanti pieni e −/+ */
+  --color-primary-pressed: #071f3c;
+  --color-on-primary: #ffffff;
+  --color-price: #d93832;         /* prezzi e contatore del carrello */
+  --color-highlight: #fdd30f;
+  --color-link: var(--color-text);
+  --color-border: #cccccc;        /* divisori tra righe */
+  --color-border-testata: #adadad;
+  --color-border-strong: #8a929c; /* bordi di campi e controlli, 3:1 */
+  --color-raggiunto: #139c8c;     /* barra del minimo d'ordine raggiunto (Figma) */
+  --color-success-bg: #e9f6ea;
+  --color-success: #13671b;
+  --color-warning-bg: #fdf0d5;
+  --color-warning: #7a4b00;
+  --color-warning-border: #a86f00;
+  --color-danger: #a50e0e;
+
+  /* Tipografia */
+  --font: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-xs: 0.75rem;
+  --text-badge: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-prezzo: 1.5rem; /* euro grandi, centesimi al 60% */
+
+  /* Spaziature, base 4px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --tap: 44px;      /* area di tocco minima */
+  --btn-main: 48px; /* altezza del pulsante principale */
+
+  /* Bordi e raggi */
+  --radius: 0.5rem; /* = --radius-sm, tenuto per il CSS esistente */
+  --radius-xs: 2px;     /* badge di stato */
+  --radius-sm: 0.5rem;  /* card e foto */
+  --radius-md: 1rem;    /* card dei suggerimenti, sheet */
+  --radius-pill: 999px; /* pulsanti, −/+, ricerca, contatore */
+
+  /* Elevazione: ombre morbide e larghe come nell'app */
+  --shadow-1: 0 2px 12px rgb(8 49 93 / 0.08);
+  --shadow-2: 0 -2px 8px rgb(10 43 83 / 0.10);
+  --shadow-3: 0 -4px 16px rgb(10 43 83 / 0.16);
+
+  /* Livelli: 0 contenuto · 1 barre fisse nel contenuto · 2 testata; i <dialog> stanno sopra da soli */
+  --z-barra: 1;
+  --z-testata: 2;
+
+  /* Il dispositivo simulato su desktop (cornice iPhone) e le aree sicure: sul telefono le dà iOS, su desktop la cornice */
+  --device-bezel: #000000;
+  --device-shadow: 0 24px 60px rgb(0 0 0 / 0.12), 0 4px 12px rgb(0 0 0 / 0.06);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Movimento */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  overflow-wrap: anywhere; /* niente scroll orizzontale a 390px */
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 var(--space-3); color: var(--color-text); font-weight: 700; }
+h1 { font-size: var(--text-xl); }
+/* titoli di sezione in maiuscolo come nell'app ("I TUOI ORDINI"); il testo in testi.json resta in sentence case */
+h2 { font-size: var(--text-lg); text-transform: uppercase; }
+h3 { font-size: var(--text-md); }
+img { max-width: 100%; display: block; }
+button { font: inherit; }
+a { color: var(--color-link); font-weight: 600; text-decoration: underline; }
+
+:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

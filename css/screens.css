@@ -1,0 +1,268 @@
+/* Stili del guscio e delle schermate in js/screens/. Solo token di base.css (instructions/design.md). */
+
+/* Il dispositivo: sul telefono tutto lo schermo (barra di stato e indicatore home li dà iOS);
+   su desktop una cornice iPhone 390 × 844 centrata, con barra di stato 9:41 e indicatore home */
+#app { height: 100dvh; overflow: hidden; background: var(--color-bg); display: flex; flex-direction: column; }
+.dispositivo__stato, .dispositivo__home { display: none; }
+@media (min-width: 500px) {
+  :root { --safe-bottom: 34px; } /* lo spazio dell'indicatore home, come su iPhone */
+  body { min-height: 100dvh; display: flex; padding: var(--space-5) var(--space-3); background: var(--color-page); }
+  .dispositivo {
+    position: relative;
+    margin: auto; /* centrata, e se la finestra è bassa la pagina scorre invece di tagliare la cornice */
+    display: flex;
+    flex-direction: column;
+    width: calc(390px + 8px);
+    height: calc(844px + 8px);
+    flex-shrink: 0;
+    border: 4px solid var(--device-bezel);
+    border-radius: 56px;
+    overflow: hidden;
+    background: var(--color-bg);
+    box-shadow: var(--device-shadow);
+  }
+  .dispositivo__stato {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    height: 47px;
+    padding: 4px 28px 0 44px;
+    background: var(--color-bg);
+    color: var(--device-bezel);
+    font: 600 17px/1 -apple-system, system-ui, sans-serif; /* l'ora di iOS è in SF Pro, non nel font dell'app */
+  }
+  .dispositivo__icone { display: flex; align-items: center; gap: 6px; }
+  .dispositivo__home {
+    display: block;
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    z-index: var(--z-testata);
+    width: 134px;
+    height: 5px;
+    border-radius: var(--radius-pill);
+    background: var(--device-bezel);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  #app { width: 100%; height: auto; flex: 1; min-height: 0; }
+}
+.contenuto { flex: 1; min-height: 0; }
+.schermata::-webkit-scrollbar { display: none; }
+
+.schermata {
+  display: block; /* i custom element sono inline di default */
+  height: 100%;
+  overflow-y: auto; /* scorre la schermata, non la pagina */
+  scrollbar-width: none; /* niente barra: su desktop mangia 15px a destra e copre l'icona */
+  padding: var(--space-4) var(--space-3) max(var(--space-4), var(--safe-bottom)); /* in fondo, sopra l'indicatore home */
+  background: var(--color-page); /* fondo grigio dell'app, card e liste bianche sopra */
+}
+
+/* --- Pagina iniziale (M06, review 2): schermata gialla Esselunga, illustrazione in un cerchio bianco,
+   titolo, testo e pulsante centrati. Sul giallo solo blu notte (9,0:1): il grigio --color-muted non passa --- */
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  text-align: center;
+  background: var(--color-highlight);
+}
+.intro h1 { margin: var(--space-3) 0 0; }
+.intro__sottotitolo { margin: 0 0 var(--space-3); max-width: 30ch; }
+.intro__immagine {
+  display: grid;
+  place-items: center;
+  width: 12rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.intro__immagine img { width: 80%; height: auto; }
+.intro .btn { align-self: stretch; }
+
+/* --- La tua lista pronta (SP02): reparti già aperti (M15) --- */
+/* titolo del reparto come i titoli di sezione dell'app ("I TUOI ORDINI"): maiuscolo grassetto blu notte (h2 in base.css) */
+.proposta__reparto { margin: var(--space-5) 0 var(--space-3); }
+/* le righe prodotto stanno su una fascia bianca da bordo a bordo, divise da linee grigie, come la lista dell'app */
+.carrello__lista { list-style: none; margin: 0 calc(-1 * var(--space-3)) var(--space-4); padding: 0 var(--space-3); background: var(--color-bg); }
+.carrello__lista > li:last-child .prodotto { border-bottom: 0; }
+/* Review 2: barra fissa in basso (livello 2) con totale, minimo d'ordine e "Prosegui", sopra l'indicatore home */
+.proposta__barra {
+  position: sticky;
+  bottom: calc(-1 * max(var(--space-4), var(--safe-bottom)));
+  z-index: var(--z-barra);
+  margin: var(--space-4) calc(-1 * var(--space-3)) calc(-1 * max(var(--space-4), var(--safe-bottom)));
+  padding: var(--space-3) var(--space-3) max(var(--space-3), var(--safe-bottom));
+  background: var(--color-bg);
+  box-shadow: var(--shadow-2);
+}
+.proposta__barra .carrello__totale { margin-bottom: var(--space-3); }
+.proposta__barra .minimo { margin: 0 0 var(--space-3); }
+.proposta__barra .btn { width: 100%; }
+.carrello__totale {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Suggerimenti del riepilogo (SP07, M30): fascia lavanda come "Potrebbe interessarti", prodotti su card bianche */
+.novita { margin: var(--space-4) calc(-1 * var(--space-3)); padding: var(--space-4) var(--space-3); background: var(--color-suggest); }
+.novita h3 { text-transform: none; font-size: var(--text-lg); }
+.novita .carrello__lista { margin: 0; padding: 0; background: none; display: grid; gap: var(--space-3); }
+.novita .prodotto { border: 0; border-radius: var(--radius-md); background: var(--color-bg); box-shadow: var(--shadow-1); }
+.novita cr-prodotto.prodotto:has(.prodotto__card) { margin: 0; }
+.novita .prodotto__card { background: transparent; }
+
+/* "Aggiungi prodotto" fisso in basso (M20): barra a livello 2 di elevazione */
+/* Review 2: barra di aggiunta fissa sotto la testata (ricerca a pillola, fotocamera, testo); sotto, dopo l'invio (M31),
+   il widget dell'ordine finché si integra */
+.proposta__cima {
+  position: sticky;
+  top: calc(-1 * var(--space-4));
+  z-index: var(--z-barra);
+  margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-3)) var(--space-3);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+.aggiungi-barra { display: flex; align-items: center; gap: 0; padding: var(--space-2) var(--space-3); }
+.aggiungi-barra__cerca {
+  flex: 1;
+  margin-right: var(--space-1); /* + 4px di vuoto nel pulsante da 40 = 8px tra pillola e icona */
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+}
+.aggiungi-barra__cerca:focus-within { border-color: var(--color-primary); outline: 3px solid var(--color-primary); outline-offset: 0; }
+.aggiungi-barra__cerca .icona { width: 1.5rem; height: 1.5rem; color: var(--color-text); }
+.aggiungi-barra__cerca input { flex: 1; min-width: 0; min-height: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--color-text); }
+.aggiungi-barra__cerca input::placeholder { color: var(--color-muted); }
+.aggiungi-barra__cerca input:focus-visible { outline: none; } /* il fuoco lo mostra tutta la pillola */
+.aggiungi-barra__icona { min-width: 40px; min-height: 40px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--color-text); cursor: pointer; }
+.aggiungi-barra__icona .icona { width: 2rem; height: 2rem; }
+.aggiungi-barra__icona:active { background: var(--color-surface); }
+
+.widget-ordine {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+/* --- Sheet dal basso (M19, M28, M29): livello 3, sale dal fondo --- */
+.sheet {
+  width: 100%;
+  max-width: 390px;
+  max-height: 90dvh;
+  margin: auto auto 0;
+  padding: var(--space-3) var(--space-3) max(var(--space-3), var(--safe-bottom));
+  border: 0;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: var(--shadow-3);
+  overflow-y: auto;
+}
+.sheet[open] { animation: sheet-sale var(--duration-base) ease-out; }
+.sheet::backdrop { background: rgb(0 0 0 / 0.4); }
+@keyframes sheet-sale { from { transform: translateY(100%); } }
+@media (min-width: 500px) {
+  /* lo sheet sale dal fondo della cornice e ne segue gli angoli arrotondati (52px = 56 della cornice − 4 di bordo) */
+  .sheet { max-height: 760px; margin-bottom: max(0px, calc((100dvh - 852px) / 2 + 4px)); border-radius: var(--radius-md) var(--radius-md) 52px 52px; }
+}
+/* Review 4: la sheet di confronto del simile in offerta: senza padding, angoli alti 30px (Figma) */
+.sheet--confronto { padding: 0 0 var(--space-4); border-radius: 30px 30px 0 0; }
+@media (min-width: 500px) { .sheet--confronto { border-radius: 30px 30px 52px 52px; } }
+/* Review 4: "Sostituisci prodotto" a pagina intera, senza padding: la testa e la lista arrivano ai bordi */
+.sheet--sostituto { padding: 0; }
+
+/* Review 2: le sheet di aggiunta (ricerca, foto, testo) prendono tutta la schermata ed entrano da destra.
+   Su desktop coprono la cornice sotto la barra di stato (844 − 47 px); il clip-path tiene lo scorrimento dentro la cornice */
+.sheet--pagina {
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding-top: max(var(--space-3), var(--safe-top));
+  border-radius: 0;
+  box-shadow: none;
+}
+.sheet--pagina[open] { animation: pagina-entra var(--duration-base) ease-out; }
+.sheet--pagina::backdrop { background: none; }
+@keyframes pagina-entra { from { transform: translateX(100%); clip-path: inset(0 100% 0 0); } }
+@media (min-width: 500px) {
+  .sheet--pagina {
+    width: 390px;
+    height: calc(844px - 47px);
+    margin: auto auto max(0px, calc((100dvh - 852px) / 2 + 4px));
+    padding-top: var(--space-3);
+    border-radius: 0 0 52px 52px;
+  }
+}
+.sheet__testa { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); }
+.sheet__testa h2 { margin: 0; font-weight: 400; text-transform: none; } /* come "Carrello" nella testata dell'app */
+/* nelle sheet a pagina intera la testa è come quella dell'app: freccia indietro a sinistra, titolo al centro */
+.sheet__testa--pagina { display: grid; grid-template-columns: var(--tap) 1fr var(--tap); }
+.sheet__testa--pagina h2 { text-align: center; font-size: var(--text-lg); }
+
+/* --- Riepilogo carrello (Figma review 4): pagina intera — fascia del totale, righe Fidaty e buoni, novità in carosello, "Consegna e pagamento" fisso in basso --- */
+.sheet--riepilogo { padding: 0; display: flex; flex-direction: column; }
+.sheet--riepilogo[open] { display: flex; }
+.sheet--riepilogo .sheet__testa { padding: var(--space-2) var(--space-3); margin: 0; flex-shrink: 0; }
+.riepilogo__corpo { flex: 1; overflow-y: auto; }
+.riepilogo__totale { margin: 0; padding: var(--space-3); background: var(--color-surface); }
+.riepilogo__totale p { margin: 0; font-size: var(--text-sm); }
+.riepilogo__totale strong { font-size: var(--text-md); }
+.riepilogo__totale .riepilogo__importo { margin-top: 6px; font-size: 2rem; font-weight: 700; color: var(--color-primary); line-height: 1.2; }
+.riepilogo { list-style: none; margin: 0; padding: 0; }
+.riepilogo li { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-border); }
+.riepilogo li[hidden] { display: none; }
+.riepilogo__riga { min-height: var(--tap); }
+.riepilogo__nota { color: var(--color-muted); font-size: var(--text-sm); }
+.riepilogo__link { width: 100%; display: flex; align-items: center; gap: var(--space-2); padding: 0; border: 0; background: none; color: var(--color-text); cursor: pointer; text-align: left; font: inherit; }
+.riepilogo__nome { flex: 1; display: flex; flex-direction: column; }
+.riepilogo__sotto { color: var(--color-muted); }
+.riepilogo li > .icona, .riepilogo__link .icona { background: var(--color-primary); }
+.icona--fidaty-carta { -webkit-mask: url(../assets/icons/fidaty-carta.svg) center / contain no-repeat; mask: url(../assets/icons/fidaty-carta.svg) center / contain no-repeat; }
+.icona--buono-sconto { -webkit-mask: url(../assets/icons/buono-sconto.svg) center / contain no-repeat; mask: url(../assets/icons/buono-sconto.svg) center / contain no-repeat; }
+.icona--buono-fidaty { -webkit-mask: url(../assets/icons/buono-fidaty.svg) center / contain no-repeat; mask: url(../assets/icons/buono-fidaty.svg) center / contain no-repeat; }
+.icona--avanti { -webkit-mask: url(../assets/icons/avanti.svg) center / contain no-repeat; mask: url(../assets/icons/avanti.svg) center / contain no-repeat; }
+.riepilogo .novita, .riepilogo__corpo .novita { margin: 0; padding: var(--space-4) 0; }
+.riepilogo__corpo .novita h3 { margin: 0 var(--space-3) var(--space-3); font-size: var(--text-lg); color: var(--color-primary); }
+.novita__scorri { list-style: none; margin: 0; padding: 0 var(--space-3); display: flex; gap: var(--space-2); overflow-x: auto; }
+.card-mini { flex: 0 0 170px; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-3); background: var(--color-bg); border: 1.23px solid var(--color-border); border-radius: 22px; }
+.card-mini__foto { width: 64.5px; height: 64.5px; object-fit: contain; align-self: center; margin-bottom: -1px; border-radius: 7px; } /* il resto dello spazio (14,75px) è il gap con il nome */
+.card-mini__nome { font-size: 14.75px; font-weight: 700; line-height: 1.5; flex: 1; margin-top: -1.25px; }
+.card-mini__fondo { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-1); }
+.card-mini .prezzo { font-size: 15.6px; }
+.card-mini__aggiungi { flex-shrink: 0; width: 60px; min-height: 40.6px; height: 40.6px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; }
+.card-mini__aggiungi .icona { width: 25.8px; height: 25.8px; background: currentColor; }
+.card-mini .prezzo__cent { font-size: inherit; }
+.riepilogo__piede { flex-shrink: 0; padding: var(--space-3) var(--space-3) max(var(--space-3), var(--safe-bottom)); background: var(--color-bg); box-shadow: 0 -4px 4px rgb(0 0 0 / 0.1); }
+.interruttore { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); cursor: pointer; }
+.interruttore > span { display: flex; flex-direction: column; }
+.interruttore input { width: var(--tap); min-height: 24px; accent-color: var(--color-primary); }
+.sheet--riepilogo .avviso { position: absolute; top: 120px; left: var(--space-3); right: var(--space-3); margin: 0 auto; z-index: 1; animation: toast 4s ease-out forwards; }
+.riepilogo li { gap: var(--space-3); }
+.riepilogo__link { gap: var(--space-3); }
+/* riepilogo: niente scorrimenti doppi (il carosello non allarga la sheet), la fascia delle novità riempie fino al pulsante */
+.sheet--riepilogo { overflow: hidden; }
+.riepilogo__corpo { min-width: 0; display: flex; flex-direction: column; }
+.riepilogo__corpo > * { flex-shrink: 0; }
+.riepilogo__corpo .novita { flex: 1 0 auto; min-width: 0; }
+.novita__scorri { scrollbar-width: none; }
+.novita__scorri::-webkit-scrollbar { display: none; }

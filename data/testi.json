@@ -1,0 +1,148 @@
+{
+  "app": {
+    "titolo": "Spesa Facile",
+    "titoloCarrello": "Carrello",
+    "indietro": "Indietro",
+    "carrello": "Carrello, {n} prodotti"
+  },
+  "spesaFacile": {
+    "titolo": "Il tuo carrello pronto",
+    "sottotitolo": "Trovi i prodotti che acquisti più spesso. Puoi modificarli, aggiungere quello che ti occorre e acquistare in pochi minuti.",
+    "vai": "Inizia ora!"
+  },
+  "revisione": {
+    "titoloFoto": "Ecco cosa abbiamo letto dalla foto",
+    "titoloNote": "Ecco cosa abbiamo letto dalle note",
+    "istruzioni": "Correggi le voci lette male e togli quelle che non vuoi. Entrano nella lista solo quando confermi.",
+    "voce": "Voce {n}",
+    "nonLetta": "Riga non letta: scrivila tu o lasciala da completare",
+    "rigaNonLetta": "Riga non letta",
+    "togli": "Togli",
+    "conferma": "Aggiungi alla lista",
+    "titoloRicetta": "Ecco gli ingredienti che abbiamo letto dalla ricetta"
+  },
+  "vociCard": {
+    "titolo": "Scegli il prodotto da confermare",
+    "scegli": "scegli",
+    "confermato": "Confermato",
+    "togli": "Togli {voce}",
+    "nonLetta": "Riga non letta",
+    "aggiungiTutti": "Aggiungi tutti a carrello",
+    "sheetTitolo": "Scegli il prodotto",
+    "aggiunti": "{n} prodotti aggiunti alla lista"
+  },
+  "proposta": {
+    "titolo": "Carrello",
+    "totale": "Totale della proposta",
+    "tolti": "Tolti",
+    "rimetti": "Rimetti",
+    "toltoOra": "Solo da questo ordine",
+    "nonProposto": "Non lo proporremo più",
+    "prosegui": "Prosegui"
+  },
+  "carrello": {
+    "titolo": "Riepilogo carrello",
+    "indietro": "Torna al carrello",
+    "chiudi": "Chiudi",
+    "totale": "Totale",
+    "prodotti": "{n} prodotti",
+    "hai": "Hai",
+    "nelCarrello": "nel carrello",
+    "buoniVuoto": "Nessun buono sconto applicato",
+    "buoniFidaty": "Buoni Acquisto Fidaty",
+    "mancaMinimo": "Mancano {importo} all'importo minimo d'ordine di {minimo}.",
+    "minimoRaggiunto": "Hai raggiunto l'importo minimo d'ordine di {minimo}.",
+    "fidaty": "Carta Fidaty",
+    "buoni": "Buoni sconto",
+    "buoniNota": "Nel prototipo i buoni sconto non sono simulati.",
+    "sostitutivi": "Accetta tutti i prodotti sostitutivi",
+    "sostitutiviSpiega": " Se un prodotto manca alla consegna, ricevi un prodotto simile.",
+    "correlati": "Novità da provare",
+    "correlatiSpiega": "Novità nei reparti dove compri: non sono nella lista, entrano solo se le aggiungi.",
+    "invia": "Consegna e pagamento",
+    "inviato": "Ordine inviato (simulato). La prossima lista è già pronta.",
+    "integrabile": "Ordine in consegna il {data}: puoi aggiungere prodotti fino alle {ora} del {limite}."
+  },
+  "prodotto": {
+    "daCompletare": "Da completare",
+    "cambia": "Cambia prodotto",
+    "togli": "Togli",
+    "motivi": {
+      "comprato": "Per «{voce}»: è quello che hai comprato l'ultima volta",
+      "catalogo": "Per «{voce}»: scelto tra i prodotti in vendita"
+    },
+    "togliOra": "Togli {prodotto} da questo ordine",
+    "nonProporre": "Non proporre più",
+    "nonProporreA": "Non proporre più {prodotto}",
+    "quantita": "Quantità di {prodotto}",
+    "meno": "Una confezione in meno",
+    "piu": "Una confezione in più",
+    "segnali": {
+      "nonDisponibile": "Non disponibile",
+      "salito": "Prezzo salito: era {era}",
+      "sceso": "Prezzo sceso: era {era}",
+      "inSconto": "In sconto questa volta",
+      "scontoFinito": "Lo sconto è finito"
+    },
+    "togliScorri": "Togli da questa lista",
+    "sostituisci": "Sostituisci",
+    "cambiaPrezzo": "Cambia",
+    "simileOfferta": "Vedi simile in offerta",
+    "risparmia": "Risparmia {importo}, vedi simile in offerta.",
+    "eraPrezzo": "Prezzo di partenza",
+    "prezzoTotale": "Prezzo totale",
+    "fascia": {
+      "nonDisponibile": { "titolo": "Prodotto non disponibile.", "testo": "Vuoi sostituirlo?" },
+      "pochiPezzi": { "titolo": "Pochi pezzi in stock.", "testo": "Scegli il sostitutivo" },
+      "scegli": "Scegli un sostitutivo per {prodotto}"
+    }
+  },
+  "categorie": {
+    "frutta-verdura": "Frutta e verdura",
+    "uova-latticini": "Uova e latticini",
+    "pesce": "Pesce",
+    "dispensa": "Dispensa",
+    "casa": "Casa",
+    "bevande": "Acqua e bevande",
+    "altro": "Altro"
+  },
+  "azioni": {
+    "conferma": "Conferma",
+    "annulla": "Annulla"
+  },
+  "recente": "Comprato l'ultima volta il {data} (×{n}).",
+  "aggiungi": {
+    "cercaTitolo": "Cerca un prodotto",
+    "cerca": "Cerca tra tutti i prodotti",
+    "nessuno": "Nessun prodotto con questo nome.",
+    "aggiungi": "Aggiungi",
+    "aggiungiA": "Aggiungi {prodotto} alla lista",
+    "aggiunto": "{prodotto} aggiunto alla lista (× {n}).",
+    "foto": "Fotografa la lista o la ricetta",
+    "note": "Incolla una lista",
+    "noteEtichetta": "Incolla qui la lista, una voce per riga",
+    "leggi": "Trasforma in lista prodotti",
+    "voci": "Voci aggiunte alla lista: {n}. Quelle senza un prodotto sono in «Altro», da completare."
+  },
+  "sostituisci": {
+    "titolo": "Al posto di {prodotto}",
+    "spiegaSimile": "Lo stesso tipo di prodotto, in offerta.",
+    "spiega": "Prodotti simili dello stesso reparto, dal meno caro.",
+    "scegli": "Scegli",
+    "scegliA": "Scegli {prodotto}",
+    "nessuno": "Nessun prodotto simile disponibile.",
+    "chiudi": "Chiudi",
+    "fatto": "{vecchio} sostituito con {nuovo}.",
+    "confrontoTitolo": "Prodotto simile in offerta",
+    "risparmiaSimile": "Risparmia {importo}",
+    "annulla": "Annulla",
+    "simileFatto": "Il prodotto scelto è stato sostituito",
+    "sostituisciTitolo": "Sostituisci prodotto",
+    "scegliDi": "Scegli il prodotto in sostituzione di:",
+    "fatto": "Fatto",
+    "sostitutoFatto": "Il prodotto scelto è stato aggiunto",
+    "pochiTitolo": "Prodotto sostitutivo",
+    "pochiScegli": "Scegli il prodotto da ricevere in sostituzione.",
+    "pochiFatto": "prodotto sostitutivo confermato"
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "l001",
+    "nome": "Colazione",
+    "righe": [
+      { "idProdotto": "p003", "quantita": 1 },
+      { "idProdotto": "p011", "quantita": 1 }
+    ]
+  },
+  {
+    "id": "l002",
+    "nome": "Rientro dalle ferie",
+    "variante": true,
+    "righe": [
+      { "idProdotto": "p008", "quantita": 1 },
+      { "idProdotto": "p004", "quantita": 1 },
+      { "idProdotto": "p002", "quantita": 1 },
+      { "idProdotto": "p011", "quantita": 1 },
+      { "idProdotto": "p007", "quantita": 1 }
+    ]
+  }
+]

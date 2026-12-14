@@ -1,0 +1,109 @@
+[
+  {
+    "id": "o002",
+    "data": "2026-11-04",
+    "righe": [
+      { "idProdotto": "p047", "quantita": 1, "prezzo": 2.99 },
+      { "idProdotto": "p051", "quantita": 1, "prezzo": 3.10 },
+      { "idProdotto": "p001", "quantita": 2, "prezzo": 1.29, "sconto": true },
+      { "idProdotto": "p002", "quantita": 1, "prezzo": 2.29 },
+      { "idProdotto": "p004", "quantita": 1, "prezzo": 2.19 },
+      { "idProdotto": "p006", "quantita": 1, "prezzo": 3.20 },
+      { "idProdotto": "p008", "quantita": 3, "prezzo": 1.39 },
+      { "idProdotto": "p011", "quantita": 1, "prezzo": 2.69 },
+      { "idProdotto": "p018", "quantita": 1, "prezzo": 2.49 },
+      { "idProdotto": "p019", "quantita": 2, "prezzo": 1.99 },
+      { "idProdotto": "p020", "quantita": 1, "prezzo": 2.79 },
+      { "idProdotto": "p022", "quantita": 1, "prezzo": 1.99 },
+      { "idProdotto": "p024", "quantita": 3, "prezzo": 0.99 },
+      { "idProdotto": "p026", "quantita": 4, "prezzo": 1.19 },
+      { "idProdotto": "p027", "quantita": 1, "prezzo": 8.90 },
+      { "idProdotto": "p028", "quantita": 1, "prezzo": 3.99 },
+      { "idProdotto": "p029", "quantita": 4, "prezzo": 2.34 },
+      { "idProdotto": "p030", "quantita": 2, "prezzo": 2.79 },
+      { "idProdotto": "p031", "quantita": 1, "prezzo": 3.99 }
+    ]
+  },
+  {
+    "id": "o001",
+    "data": "2026-10-21",
+    "righe": [
+      { "idProdotto": "p047", "quantita": 1, "prezzo": 2.99 },
+      { "idProdotto": "p051", "quantita": 1, "prezzo": 3.10 },
+      { "idProdotto": "p003", "quantita": 1, "prezzo": 3.49 },
+      { "idProdotto": "p007", "quantita": 1, "prezzo": 2.59 },
+      { "idProdotto": "p012", "quantita": 1, "prezzo": 3.29 },
+      { "idProdotto": "p013", "quantita": 2, "prezzo": 1.49 },
+      { "idProdotto": "p019", "quantita": 1, "prezzo": 1.99 },
+      { "idProdotto": "p021", "quantita": 1, "prezzo": 2.49, "sconto": true },
+      { "idProdotto": "p022", "quantita": 1, "prezzo": 1.99 },
+      { "idProdotto": "p025", "quantita": 2, "prezzo": 0.99 },
+      { "idProdotto": "p026", "quantita": 3, "prezzo": 1.19 },
+      { "idProdotto": "p028", "quantita": 2, "prezzo": 3.99 },
+      { "idProdotto": "p029", "quantita": 4, "prezzo": 2.34 },
+      { "idProdotto": "p030", "quantita": 2, "prezzo": 2.79 },
+      { "idProdotto": "p032", "quantita": 1, "prezzo": 1.89 },
+      { "idProdotto": "p018", "quantita": 1, "prezzo": 2.49 },
+      { "idProdotto": "p023", "quantita": 1, "prezzo": 9.90 }
+    ]
+  },
+  {
+    "id": "o003",
+    "data": "2026-10-07",
+    "righe": [
+      { "idProdotto": "p047", "quantita": 1, "prezzo": 2.99 },
+      { "idProdotto": "p002", "quantita": 1, "prezzo": 2.29 },
+      { "idProdotto": "p008", "quantita": 2, "prezzo": 1.39 },
+      { "idProdotto": "p010", "quantita": 1, "prezzo": 2.89 },
+      { "idProdotto": "p011", "quantita": 1, "prezzo": 2.69 },
+      { "idProdotto": "p018", "quantita": 1, "prezzo": 2.49 },
+      { "idProdotto": "p019", "quantita": 2, "prezzo": 1.99 },
+      { "idProdotto": "p020", "quantita": 1, "prezzo": 2.79 },
+      { "idProdotto": "p025", "quantita": 2, "prezzo": 0.99 },
+      { "idProdotto": "p026", "quantita": 3, "prezzo": 1.19 },
+      { "idProdotto": "p028", "quantita": 2, "prezzo": 3.99 },
+      { "idProdotto": "p029", "quantita": 6, "prezzo": 2.34 },
+      { "idProdotto": "p030", "quantita": 3, "prezzo": 2.79 },
+      { "idProdotto": "p027", "quantita": 1, "prezzo": 8.90 }
+    ]
+  },
+  {
+    "id": "o004",
+    "data": "2026-09-23",
+    "righe": [
+      { "idProdotto": "p004", "quantita": 1, "prezzo": 2.19 },
+      { "idProdotto": "p008", "quantita": 2, "prezzo": 1.39 },
+      { "idProdotto": "p009", "quantita": 1, "prezzo": 6.90 },
+      { "idProdotto": "p010", "quantita": 1, "prezzo": 2.89 },
+      { "idProdotto": "p019", "quantita": 1, "prezzo": 1.99 },
+      { "idProdotto": "p021", "quantita": 1, "prezzo": 2.49, "sconto": true },
+      { "idProdotto": "p024", "quantita": 2, "prezzo": 0.99 },
+      { "idProdotto": "p025", "quantita": 2, "prezzo": 0.99 },
+      { "idProdotto": "p026", "quantita": 4, "prezzo": 1.19 },
+      { "idProdotto": "p027", "quantita": 1, "prezzo": 8.90 },
+      { "idProdotto": "p028", "quantita": 1, "prezzo": 3.99 },
+      { "idProdotto": "p029", "quantita": 5, "prezzo": 2.34 },
+      { "idProdotto": "p030", "quantita": 2, "prezzo": 2.79 },
+      { "idProdotto": "p031", "quantita": 1, "prezzo": 3.99 }
+    ]
+  },
+  {
+    "id": "o005",
+    "data": "2026-09-09",
+    "righe": [
+      { "idProdotto": "p002", "quantita": 1, "prezzo": 2.29 },
+      { "idProdotto": "p005", "quantita": 1, "prezzo": 2.79 },
+      { "idProdotto": "p010", "quantita": 2, "prezzo": 2.89 },
+      { "idProdotto": "p018", "quantita": 2, "prezzo": 2.49 },
+      { "idProdotto": "p019", "quantita": 1, "prezzo": 1.99 },
+      { "idProdotto": "p020", "quantita": 1, "prezzo": 2.79 },
+      { "idProdotto": "p024", "quantita": 2, "prezzo": 0.99 },
+      { "idProdotto": "p026", "quantita": 3, "prezzo": 1.19 },
+      { "idProdotto": "p027", "quantita": 1, "prezzo": 8.90 },
+      { "idProdotto": "p028", "quantita": 2, "prezzo": 3.99 },
+      { "idProdotto": "p029", "quantita": 5, "prezzo": 2.34 },
+      { "idProdotto": "p030", "quantita": 2, "prezzo": 2.79 },
+      { "idProdotto": "p032", "quantita": 1, "prezzo": 1.89 }
+    ]
+  }
+]

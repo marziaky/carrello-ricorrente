@@ -1,0 +1,21 @@
+{
+  "minimoOrdine": 60,
+  "valuta": "EUR",
+  "abituale": {
+    "ordini": 3,
+    "su": 6
+  },
+  "compratoDiRecente": {
+    "giorni": 21
+  },
+  "gruppi": {
+    "minimo": 6
+  },
+  "integrazione": {
+    "giorniPrima": 1,
+    "ora": "22:00"
+  },
+  "novita": {
+    "massimo": 3
+  }
+}
