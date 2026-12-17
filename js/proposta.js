@@ -1,7 +1,8 @@
 // SP02 — logica simulata della proposta di carrello e della revisione per eccezione (SP00, R3): funzioni su dati e stato, nessuna UI.
 // Lo stato è quello condiviso descritto in lista.js; la memoria delle correzioni è:
 //   quantita    { idProdotto: n }  quantità cambiate, valgono solo per questo ordine (R12)
-//   tolti       [{ idProdotto, idVoci, perSempre }]  i gesti "togli da questo ordine" e "non proporre più" della revisione in corso
+//   tolti       [{ idProdotto, idVoci, perSempre, striscia? }]  i gesti "togli da questo ordine" e "non proporre più" della revisione in corso;
+//               `striscia`: tolto con un gesto sulla riga, resta al suo posto con la scelta "Non proporre più" / "Annulla" (BL02)
 //   nonProporre [idProdotto]  esclusi dalle proposte successive (R9), uno solo per l'account: vale anche nelle varianti
 //   riproponi   [idProdotto]  tolti solo dall'ordine inviato, tornano nella proposta successiva (R8)
 // e, per SP08, da dove parte la proposta:
@@ -63,7 +64,7 @@ export function componiProposta(dati, stato) {
       prodotto,
       quantita: quantita(prodotto.id),
       voce,
-      alternative,
+      alternative: voce.idProdotto ? undefined : alternative, // BL04: scelto dalle card delle voci = già confermato, nessun "Cambia" nel carrello
       motivo: preciso ? null : (acquisti[prodotto.id] ? 'comprato' : 'catalogo'),
     });
   }
@@ -71,9 +72,9 @@ export function componiProposta(dati, stato) {
 }
 
 // R7: "togli da questo ordine" (perSempre false) o "non proporre più" (true). Le voci del prodotto escono con lui.
-export function togliProdotto(stato, idProdotto, idVoci, perSempre) {
+export function togliProdotto(stato, idProdotto, idVoci, perSempre, striscia = false) {
   stato.tolti = stato.tolti.filter((t) => t.idProdotto !== idProdotto);
-  stato.tolti.push({ idProdotto, idVoci, perSempre });
+  stato.tolti.push({ idProdotto, idVoci, perSempre, striscia, nuova: striscia }); // `nuova`: la striscia entra con l'animazione, una volta sola
   stato.lista.filter((v) => idVoci.includes(v.id)).forEach((v) => { v.tolta = true; });
 }
 
@@ -88,14 +89,28 @@ export function rimettiProdotto(stato, idProdotto) {
 // "non proporre più" si sceglie dopo, sul prodotto tolto. Restano i tre gesti, nello stesso luogo.
 export function nonProporrePiu(stato, idProdotto) {
   const tolto = stato.tolti.find((t) => t.idProdotto === idProdotto);
-  if (tolto) tolto.perSempre = true;
+  if (tolto) { tolto.perSempre = true; tolto.striscia = false; }
+}
+
+// BL02 (decisione dell'autrice del 15/12/2026): il prodotto tolto con un gesto sulla riga resta al suo posto come striscia
+// con "Non proporre più" e "Annulla"; sparisce da sola dopo un po' (la schermata la toglie) e il prodotto resta tra i Tolti.
+// Le righe sono quelle della proposta più le strisce (`striscia: true`, `entra: true` la prima volta), che non contano nel totale.
+export function componiConStrisce(dati, stato) {
+  const strisce = stato.tolti.filter((t) => t.striscia);
+  const come = { ...stato,
+    tolti: stato.tolti.filter((t) => !t.striscia),
+    lista: stato.lista.map((v) => (strisce.some((t) => t.idVoci.includes(v.id)) ? { ...v, tolta: false } : v)) };
+  return componiProposta(dati, come).map((r) => {
+    const s = strisce.find((t) => t.idProdotto === r.prodotto?.id);
+    return { ...r, striscia: !!s, entra: !!s?.nuova };
+  });
 }
 
 // Ciò che si è tolto fino all'invio (R10): i prodotti, e le voci da completare tolte, che non hanno un prodotto.
 export function elencoTolti(stato, byId) {
   const legate = new Set(stato.tolti.flatMap((x) => x.idVoci));
   return [
-    ...stato.tolti.filter((x) => byId[x.idProdotto]).map((x) => ({ idProdotto: x.idProdotto, nome: byId[x.idProdotto].nome, perSempre: x.perSempre })),
+    ...stato.tolti.filter((x) => byId[x.idProdotto] && !x.sostituito).map((x) => ({ idProdotto: x.idProdotto, nome: byId[x.idProdotto].nome, perSempre: x.perSempre })),
     ...stato.lista.filter((v) => v.tolta && !legate.has(v.id)).map((v) => ({ idVoce: v.id, nome: v.testo })),
   ];
 }
@@ -187,7 +202,7 @@ export const simileInOfferta = (prodotto, prodotti) => prodotto.sconto || !prodo
   .sort((a, b) => a.prezzo - b.prezzo)[0];
 
 // M19: "Sostituisci" / "Cambia". Sulla riga nata da una voce cambia il prodotto della voce (SP01 R7); altrimenti il prodotto
-// esce solo da questo ordine (resta tra i Tolti, si rimette) e l'altro entra con la stessa quantità.
+// esce solo da questo ordine (resta in `tolti` ma non nell'elenco dei Tolti, BL19) e l'altro entra con la stessa quantità.
 export function sostituisci(dati, stato, riga, idNuovo) {
   if (riga.voce) {
     riga.voce.idProdotto = idNuovo;
@@ -195,5 +210,6 @@ export function sostituisci(dati, stato, riga, idNuovo) {
     return;
   }
   togliProdotto(stato, riga.prodotto.id, [], false);
+  stato.tolti.find((t) => t.idProdotto === riga.prodotto.id).sostituito = true; // BL19: sostituito non è tolto dall'utente, non sta nell'elenco dei Tolti
   aggiungiAllaProposta(dati, stato, idNuovo, riga.quantita);
 }

@@ -1,10 +1,11 @@
 // <cr-voci-card>: le voci lette da foto o note come righe base — foto e nome generico — da confermare scegliendo, in un'altra sheet,
 // tra i prodotti disponibili di quel tipo (Figma review 5, flusso "Incolla una lista"). La X toglie la voce.
-// Con ogni voce confermata si attiva "Aggiungi tutti a carrello", sotto "Annulla".
+// Ogni voce arriva già con un prodotto vero proposto (BL04), da cambiare con "Cambia"; "Aggiungi tutti a carrello" è attivo da subito (BL12).
+// Le voci senza prodotto restano con "Scegli" e, se non si sceglie, entrano nella lista da completare (SP01 R8).
 // Si apre con apri(voci, dati): voci è un array di testi (null = riga non letta), dati i dati caricati.
 // Emette cr-voci-confermate { voci: [testo…], scelte: { testo: idProdotto } } e cr-revisione-annullata.
-import { esc, fmt } from '../data.js';
-import { corrispondenti, ultimiAcquisti } from '../lista.js';
+import { esc, fmt, htmlPrezzo, prezzoUnitario } from '../data.js';
+import { corrispondenti, simili, ultimiAcquisti } from '../lista.js';
 import { disponibile } from '../cambiamenti.js';
 import './cr-scelta-sostituto.js';
 
@@ -14,10 +15,13 @@ class CrVociCard extends HTMLElement {
   apri(voci, dati) {
     const acquisti = ultimiAcquisti(dati.ordini);
     this._dati = dati;
-    // proposta = il prodotto disponibile che corrisponde meglio (il comprato più di recente per primo): dà la foto alla riga (l'ultimo aggiunto al catalogo con una foto); scelto = quello confermato
+    this._aggiunte = 0; // voci già aggiunte una per una con il carrello della riga
+    // proposta = il prodotto disponibile che corrisponde meglio (il comprato più di recente per primo; l'ultimo aggiunto al catalogo con una foto); scelto parte da lì
     this._voci = voci.map((v) => {
-      const trovati = v === null ? [] : corrispondenti(v, dati.prodotti, acquisti).filter(disponibile);
-      return { testo: v ?? dati.testi.vociCard.nonLetta, proposta: trovati.findLast((p) => p.foto) ?? trovati[0], elenco: trovati, scelto: null };
+      const esatti = v === null ? [] : corrispondenti(v, dati.prodotti, acquisti).filter(disponibile);
+      // BL04: senza corrispondenza si propone il più simile; se non c'è nulla di simile, il prodotto non è a catalogo
+      const trovati = esatti.length || v === null ? esatti : simili(v, dati.prodotti, acquisti).filter(disponibile);
+      return { nonLetta: v === null, testo: v ?? dati.testi.vociCard.nonLetta, proposta: trovati.findLast((p) => p.foto) ?? trovati[0], elenco: trovati, simile: !esatti.length && trovati.length > 0, scelto: trovati.length ? (trovati.findLast((p) => p.foto) ?? trovati[0]) : null };
     });
     this.render();
   }
@@ -30,17 +34,23 @@ class CrVociCard extends HTMLElement {
     this.innerHTML = `
       <h2>${t.titolo}</h2>
       <ul class="voci-card__lista">${this._voci.map((v, i) => {
-        const p = v.scelto?.foto ? v.scelto : v.proposta;
+        const p = v.scelto;
         return `<li class="voce-card" data-i="${i}">
-          ${p?.foto ? `<img class="voce-card__foto" src="assets/img/${p.foto}" alt="">` : '<span class="voce-card__foto" aria-hidden="true"></span>'}
-          <strong class="voce-card__nome">${esc(maiuscola(v.testo))}</strong>
-          ${v.scelto ? `<button type="button" class="badge badge--ok voce-card__confermato" data-scegli aria-label="${esc(v.scelto.nome)}">${t.confermato}</button>`
-            : `<button type="button" class="btn btn--secondario voce-card__scegli" data-scegli>${t.scegli}</button>`}
+          ${p?.foto ? `<img class="voce-card__foto" src="assets/img/${p.foto}" alt="">` : p ? '<span class="voce-card__foto" aria-hidden="true"></span>' : '<span class="voce-card__foto voce-card__foto--manca" aria-hidden="true"><span class="icona icona--prodotto"></span></span>'}
+          <div class="voce-card__testo">
+            <strong class="voce-card__nome">${esc(p ? p.nome : maiuscola(v.testo))}</strong>
+            ${p ? `<span class="voce-card__unitario">${prezzoUnitario(p.nome, p.prezzo)}</span>${v.simile ? `<span class="voce-card__nota">${t.simile}</span>` : ''}` : `<span class="voce-card__nota">${v.nonLetta ? t.nonLettaNota : t.nonPresente}</span>`}
+          </div>
           <button type="button" class="voce-card__togli" data-togli aria-label="${fmt(t.togli, { voce: v.testo })}"><span class="icona icona--chiudi" aria-hidden="true"></span></button>
+          <div class="voce-card__riga">
+            ${p ? `<span class="voce-card__prezzo">${htmlPrezzo(p.prezzo)}<small>${this._dati.testi.prodotto.prezzoTotale}</small></span>` : ''}
+            ${p || v.nonLetta ? `<button type="button" class="btn btn--secondario voce-card__scegli" data-scegli>${p ? t.cambia : t.scegli}</button>` : ''}
+            ${p ? `<button type="button" class="voce-card__aggiungi" data-riga-aggiungi aria-label="${fmt(t.aggiungiUna, { voce: p.nome })}"><span class="icona icona--carrello" aria-hidden="true"></span></button>` : ''}
+          </div>
         </li>`;
       }).join('')}</ul>
       <div class="voci-card__fine">
-        <button type="button" class="btn btn--pieno" data-tutti${this._voci.length && this._voci.every((v) => v.scelto) ? '' : ' disabled'}>${t.aggiungiTutti}</button>
+        <button type="button" class="btn btn--pieno" data-tutti${this._voci.length ? '' : ' disabled'}>${t.aggiungiTutti}</button>
         <button type="button" class="btn btn--secondario btn--pieno" data-annulla>${this._dati.testi.azioni.annulla}</button>
       </div>
       <dialog class="sheet sheet--pagina sheet--sostituto" aria-labelledby="titolo-sostituisci"></dialog>`;
@@ -51,10 +61,18 @@ class CrVociCard extends HTMLElement {
       this.render();
       (this.querySelector('[data-scegli]') ?? this.querySelector('[data-annulla]')).focus({ preventScroll: true });
     }));
+    // aggiunta singola (I9): la voce parte da sola, le altre restano da rivedere; la sheet si chiude con l'ultima
+    this.querySelectorAll('[data-riga-aggiungi]').forEach((b) => b.addEventListener('click', () => {
+      const [v] = this._voci.splice(Number(b.closest('li').dataset.i), 1);
+      this._aggiunte++;
+      this.emit('cr-voci-confermate', { voci: [v.testo], scelte: { [v.testo]: v.scelto.id }, n: this._aggiunte, chiudi: !this._voci.length });
+      if (this._voci.length) { this.render(); (this.querySelector('[data-scegli]') ?? this.querySelector('[data-annulla]')).focus({ preventScroll: true }); }
+    }));
     this.querySelector('[data-annulla]').addEventListener('click', () => this.emit('cr-revisione-annullata'));
     this.querySelector('[data-tutti]').addEventListener('click', () => this.emit('cr-voci-confermate', {
       voci: this._voci.map((v) => v.testo),
-      scelte: Object.fromEntries(this._voci.map((v) => [v.testo, v.scelto.id])),
+      scelte: Object.fromEntries(this._voci.filter((v) => v.scelto).map((v) => [v.testo, v.scelto.id])),
+      n: this._aggiunte + this._voci.filter((v) => v.scelto).length,
     }));
   }
 

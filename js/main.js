@@ -1,10 +1,13 @@
 // Avvio e navigazione. Testata come nell'app Esselunga (modifiche.md M01–M05): freccia indietro, "Spesa Facile" (poi "Carrello"),
 // icona carrello con il numero di prodotti della proposta. Niente tab bar. Il carrello è uno stato della lista (M29):
 // l'icona apre la lista pronta con la sheet di riepilogo.
+// crypto.randomUUID esiste solo in contesti sicuri (https, localhost): da http://IP della rete locale (prova su telefono) mancherebbe e "Fatto"/"Risparmia" non farebbero nulla
+crypto.randomUUID ??= () => '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16));
 import { loadData } from './data.js';
 import { componiProposta } from './proposta.js';
 import './screens/cr-schermata-spesa-facile.js';
 import './screens/cr-schermata-proposta.js';
+import './screens/cr-schermata-ordine-inviato.js';
 import './components/cr-testata.js';
 
 const root = document.getElementById('app');
@@ -21,6 +24,7 @@ loadData()
       quantita: {}, tolti: [], nonProporre: [], riproponi: [], // memoria delle correzioni (SP02, proposta.js)
       origine: null, memoriaVarianti: {}, // da dove parte la proposta (SP08)
       sostitutivi: false, // "Accetta tutti i prodotti sostitutivi" nel riepilogo (M29)
+      hintSwipe: true, // BL20: l'accenno dello swipe si mostra una sola volta per apertura del prototipo
     };
 
     root.innerHTML = '<header><cr-testata></cr-testata></header><div class="contenuto"></div>';

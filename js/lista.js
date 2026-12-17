@@ -23,6 +23,17 @@ export function corrispondenti(testo, prodotti, acquisti) {
     .sort((a, b) => (acquisti[b.id] ?? '').localeCompare(acquisti[a.id] ?? ''));
 }
 
+// BL04: se nessun prodotto contiene tutte le parole della voce, i più simili: quelli che ne contengono almeno una (anche al singolare/plurale),
+// prima chi ne ha di più, a parità il comprato più di recente. Vuoto = nel catalogo non c'è niente di simile.
+// shortcut: somiglianza per parole e radice (ultima lettera tolta); un catalogo vero userebbe categorie e sinonimi.
+export function simili(testo, prodotti, acquisti) {
+  const radici = norm(testo).split(' ').filter((w) => w.length > 2).map((w) => (w.length > 4 ? w.slice(0, -1) : w));
+  const punti = (p) => radici.filter((r) => (' ' + norm(p.nome)).includes(' ' + r)).length; // la radice deve aprire una parola: "secc" non è in "Prosecco"
+  return prodotti
+    .filter((p) => punti(p))
+    .sort((a, b) => punti(b) - punti(a) || (acquisti[b.id] ?? '').localeCompare(acquisti[a.id] ?? ''));
+}
+
 // Stato condiviso (architettura-informazione.md): { lista, ordini, carrello: { righe: [{ idProdotto, quantita, idVoci }] },
 // propostaPronta, quantita, tolti, nonProporre } — gli ultimi tre sono la memoria delle correzioni di SP02 (proposta.js).
 export const inComposizione = (stato) => stato.carrello.righe.length > 0;

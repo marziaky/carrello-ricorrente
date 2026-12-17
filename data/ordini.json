@@ -5,8 +5,8 @@
     "righe": [
       { "idProdotto": "p047", "quantita": 1, "prezzo": 2.99 },
       { "idProdotto": "p051", "quantita": 1, "prezzo": 3.10 },
-      { "idProdotto": "p001", "quantita": 2, "prezzo": 1.29, "sconto": true },
       { "idProdotto": "p002", "quantita": 1, "prezzo": 2.29 },
+      { "idProdotto": "p001", "quantita": 2, "prezzo": 1.29, "sconto": true },
       { "idProdotto": "p004", "quantita": 1, "prezzo": 2.19 },
       { "idProdotto": "p006", "quantita": 1, "prezzo": 3.20 },
       { "idProdotto": "p008", "quantita": 3, "prezzo": 1.39 },

@@ -83,6 +83,7 @@
   color: var(--color-text);
 }
 .intro__immagine img { width: 80%; height: auto; }
+.intro__immagine .icona { width: 5rem; height: 5rem; } /* spunta della schermata ponte (PROVA ?ponte) */
 .intro .btn { align-self: stretch; }
 
 /* --- La tua lista pronta (SP02): reparti già aperti (M15) --- */
@@ -101,9 +102,14 @@
   background: var(--color-bg);
   box-shadow: var(--shadow-2);
 }
-.proposta__barra .carrello__totale { margin-bottom: var(--space-3); }
-.proposta__barra .minimo { margin: 0 0 var(--space-3); }
-.proposta__barra .btn { width: 100%; }
+/* minimo sopra; sotto, totale a sinistra su due righe e "Prosegui" a destra. A minimo raggiunto il minimo sparisce dopo 3 s */
+.proposta__barra { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: var(--space-3); }
+.proposta__barra .minimo { grid-column: 1 / -1; grid-row: 1; margin: 0 0 var(--space-3); max-height: 3rem; }
+.proposta__barra .carrello__totale { grid-row: 2; flex-direction: column; margin: 0; line-height: 1.2; }
+.proposta__barra .carrello__totale span:first-child { font-size: var(--text-sm); font-weight: 400; }
+.proposta__barra .btn { grid-row: 2; }
+.proposta__barra .minimo--raggiunto { overflow: hidden; animation: minimo-sparisce var(--duration-base) ease-out 3s forwards; }
+@keyframes minimo-sparisce { to { opacity: 0; max-height: 0; margin-bottom: 0; } }
 .carrello__totale {
   display: flex;
   justify-content: space-between;
@@ -117,6 +123,7 @@
 /* Suggerimenti del riepilogo (SP07, M30): fascia lavanda come "Potrebbe interessarti", prodotti su card bianche */
 .novita { margin: var(--space-4) calc(-1 * var(--space-3)); padding: var(--space-4) var(--space-3); background: var(--color-suggest); }
 .novita h3 { text-transform: none; font-size: var(--text-lg); }
+.novita__spiega { margin: calc(-1 * var(--space-2)) var(--space-3) var(--space-3); font-size: var(--text-sm); color: #08315d; } /* BL15: perché ci sono le novità */
 .novita .carrello__lista { margin: 0; padding: 0; background: none; display: grid; gap: var(--space-3); }
 .novita .prodotto { border: 0; border-radius: var(--radius-md); background: var(--color-bg); box-shadow: var(--shadow-1); }
 .novita cr-prodotto.prodotto:has(.prodotto__card) { margin: 0; }
@@ -142,7 +149,7 @@
   gap: var(--space-2);
   min-height: var(--tap);
   padding: 0 var(--space-3);
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--color-text); /* #08315d */
   border-radius: var(--radius-pill);
   background: var(--color-bg);
 }
@@ -213,6 +220,22 @@
     border-radius: 0 0 52px 52px;
   }
 }
+/* aggiunta (ricerca, foto, testo): padding solo ai lati, così la testa sta fissa in alto e i pulsanti in fondo, sopra l'indicatore home; il resto scorre sotto */
+/* niente barra di scorrimento (come .schermata); l'indicatore home della cornice sta sotto la sheet, quindi se ne ridisegna uno fisso in fondo */
+.sheet--pagina:has(cr-aggiungi-prodotto) { padding-top: 0; padding-bottom: 0; scrollbar-width: none; }
+.sheet--pagina:has(cr-aggiungi-prodotto)::-webkit-scrollbar { display: none; }
+/* su desktop la striscia 390×34 con l'indicatore (Figma) è l'ultimo elemento, sempre in fondo e fissa: anche con la lista corta */
+@media (min-width: 500px) and (hover: hover) and (pointer: fine) {
+  cr-aggiungi-prodotto::after { content: ''; flex-shrink: 0; position: sticky; bottom: 0; z-index: 3; height: var(--safe-bottom); margin: auto calc(-1 * var(--space-3)) 0; background: linear-gradient(var(--device-bezel), var(--device-bezel)) center / 134px 5px no-repeat, var(--color-bg); pointer-events: none; }
+  .voci-card .voci-card__fine { bottom: var(--safe-bottom); padding-bottom: var(--space-4); }
+}
+
+cr-aggiungi-prodotto { display: flex; flex-direction: column; min-height: 100%; position: relative; }
+/* l'avviso sta sopra la lista, sotto il campo, e non la sposta (come nella schermata principale) */
+cr-aggiungi-prodotto .avviso { position: absolute; left: var(--space-3); right: var(--space-3); margin: var(--space-2) auto 0; z-index: 2; pointer-events: none; animation: toast 4s ease-out forwards; }
+cr-aggiungi-prodotto > cr-voci-card:not([hidden]) { flex: 1; display: flex; flex-direction: column; }
+cr-aggiungi-prodotto .sheet__testa--pagina { position: sticky; top: 0; z-index: 2; margin: 0 calc(-1 * var(--space-3)); padding: max(var(--space-3), var(--safe-top)) var(--space-3) var(--space-2); background: var(--color-bg); }
+@media (min-width: 500px) and (hover: hover) and (pointer: fine) { cr-aggiungi-prodotto .sheet__testa--pagina { padding-top: var(--space-3); } }
 .sheet__testa { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); }
 .sheet__testa h2 { margin: 0; font-weight: 400; text-transform: none; } /* come "Carrello" nella testata dell'app */
 /* nelle sheet a pagina intera la testa è come quella dell'app: freccia indietro a sinistra, titolo al centro */
@@ -220,7 +243,7 @@
 .sheet__testa--pagina h2 { text-align: center; font-size: var(--text-lg); }
 
 /* --- Riepilogo carrello (Figma review 4): pagina intera — fascia del totale, righe Fidaty e buoni, novità in carosello, "Consegna e pagamento" fisso in basso --- */
-.sheet--riepilogo { padding: 0; display: flex; flex-direction: column; }
+.sheet--riepilogo { padding: 0; flex-direction: column; } /* il display:flex solo da aperta: da chiusa il dialog restava visibile in fondo alla lista (797px di vuoto sotto la barra) */
 .sheet--riepilogo[open] { display: flex; }
 .sheet--riepilogo .sheet__testa { padding: var(--space-2) var(--space-3); margin: 0; flex-shrink: 0; }
 .riepilogo__corpo { flex: 1; overflow-y: auto; }

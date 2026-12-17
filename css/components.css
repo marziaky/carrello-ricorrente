@@ -34,6 +34,7 @@
 .btn--icona { min-width: var(--tap); min-height: var(--tap); padding: 0; display: inline-flex; align-items: center; justify-content: center; }
 .icona { width: 1.5rem; height: 1.5rem; background: currentColor; flex-shrink: 0; }
 .icona--carrello { -webkit-mask: url(../assets/icons/carrello.svg) center / contain no-repeat; mask: url(../assets/icons/carrello.svg) center / contain no-repeat; }
+.icona--prodotto { -webkit-mask: url(../assets/icons/prodotto.svg) center / contain no-repeat; mask: url(../assets/icons/prodotto.svg) center / contain no-repeat; }
 .icona--indietro { -webkit-mask: url(../assets/icons/indietro.svg) center / contain no-repeat; mask: url(../assets/icons/indietro.svg) center / contain no-repeat; }
 .icona--cerca { -webkit-mask: url(../assets/icons/cerca.svg) center / contain no-repeat; mask: url(../assets/icons/cerca.svg) center / contain no-repeat; }
 .icona--fotocamera { -webkit-mask: url(../assets/icons/fotocamera.svg) center / contain no-repeat; mask: url(../assets/icons/fotocamera.svg) center / contain no-repeat; }
@@ -65,8 +66,10 @@ cr-testata { display: contents; }
   gap: var(--space-2);
   padding: max(var(--space-2), var(--safe-top)) var(--space-3) var(--space-2);
   background: var(--color-bg);
-  border-bottom: 1px solid var(--color-border-testata);
+  border-bottom: 0.5px solid var(--color-border-testata);
 }
+/* sotto c'è la barra di aggiunta: niente riga tra le due (il colore sparisce, l'altezza no) */
+#app:has(.aggiungi-barra) .appbar { border-bottom-color: transparent; }
 .appbar__pulsante {
   border: 0;
   border-radius: var(--radius-pill);
@@ -120,12 +123,21 @@ cr-prodotto .prodotto__card { display: block; padding: 0; }
 cr-prodotto.prodotto:has(.prodotto__card) { margin: 0 calc(-1 * var(--space-3)); }
 /* fascia gialla (Figma review 4): non disponibile o pochi pezzi; a destra mano giù (togli per questa volta) e mano su (scegli il sostitutivo) */
 /* "Risparmia 1,30 €, vedi simile in offerta." (Figma review 4): riga tra i testi e il prezzo, tutta tappabile */
-.prodotto__risparmia { display: flex; align-items: center; gap: 3px; align-self: flex-start; min-height: var(--tap); margin: -8px 0; padding: 0; border: 0; background: none; color: var(--color-primary); font: inherit; font-size: var(--text-badge); font-weight: 600; line-height: 1.2; text-align: left; cursor: pointer; }
-.prodotto__fascia { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--tap); padding: 0 var(--space-2) 0 var(--space-3); position: relative; background: var(--color-highlight); font-size: var(--text-xs); color: var(--color-primary); }
+.prodotto__risparmia { position: relative; display: flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 32px; margin: 4px 0; padding: 4px 8px 4px 10px; border: 1px solid var(--color-primary); border-radius: var(--radius-pill); background: var(--color-suggest); color: var(--color-primary); font: inherit; font-size: var(--text-badge); font-weight: 600; line-height: 1.2; text-align: left; cursor: pointer; } /* BL11: una pillola con bordo, sfondo e freccia, perché si veda che si tocca */
+.prodotto__risparmia::after { content: ""; flex-shrink: 0; width: 1rem; height: 1rem; background: currentColor; -webkit-mask: url(../assets/icons/avanti.svg) center / contain no-repeat; mask: url(../assets/icons/avanti.svg) center / contain no-repeat; }
+.prodotto__risparmia::before { content: ""; position: absolute; inset: -6px 0; } /* l'area da toccare resta di 44 px */
+.prodotto__risparmia:active { background: rgb(10 43 83 / 0.12); }
+.prodotto__fascia { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: calc(var(--tap) + 4px); padding: 4px var(--space-2) 0 var(--space-3); position: relative; background: var(--color-highlight); font-size: var(--text-xs); color: var(--color-primary); }
 .prodotto__fascia::before { content: ""; position: absolute; top: -9px; left: 18px; width: 20px; height: 9px; background: url(../assets/icons/triangolo.svg) center / 100% 100% no-repeat; } /* il triangolo che lega la fascia alla card */
 .prodotto__fascia p { margin: 0; }
+.prodotto__fascia:not(.prodotto__fascia--pochi) p strong { display: block; } /* non disponibile: il titolo su una riga, "Vuoi sostituirlo?" sotto (BL08) */
+/* BL03 (Figma): "pochi pezzi" non è un'urgenza: fascia azzurra chiara a filo della card, con il triangolo ma senza pollici, con il link */
+.prodotto__fascia--pochi { background: var(--color-suggest); justify-content: flex-start; font-size: var(--text-xs); } /* 12 px, come nel Figma */
+.prodotto__fascia--pochi::before { background: var(--color-suggest); -webkit-mask: url(../assets/icons/triangolo.svg) center / 100% 100% no-repeat; mask: url(../assets/icons/triangolo.svg) center / 100% 100% no-repeat; } /* il triangolo, della forma di quello giallo, nel colore della fascia */
+.prodotto__fascia-link { padding: var(--space-2) 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .prodotto__voti { display: flex; flex-shrink: 0; }
-.prodotto__voti .btn { background: transparent; color: var(--color-primary); }
+.prodotto__voti .btn { flex-direction: column; gap: 0; padding: 4px var(--space-2); background: transparent; color: var(--color-primary); }
+.prodotto__voto-testo { font-size: var(--text-xs); line-height: 1.2; } /* BL08: il nome dell'azione sotto ogni icona */
 .prodotto__voti .btn:active { background: rgb(10 43 83 / 0.12); }
 .icona--tag { width: 1rem; height: 1rem; background: url(../assets/icons/tag.svg) center / contain no-repeat; } /* il tag giallo del Figma: ha già i suoi colori */
 .icona--chiudi { -webkit-mask: url(../assets/icons/chiudi.svg) center / contain no-repeat; mask: url(../assets/icons/chiudi.svg) center / contain no-repeat; }
@@ -138,6 +150,17 @@ cr-prodotto.prodotto:has(.prodotto__card) { margin: 0 calc(-1 * var(--space-3));
 .prodotto__partenza + .prodotto__prezzo { margin-top: -2px; }
 .prodotto__etichetta { font-size: var(--text-xs); text-transform: uppercase; line-height: normal; }
 cr-prodotto .prodotto__foto, cr-scelta-sostituto .prodotto__foto { width: 70px; height: 70px; flex-shrink: 0; }
+/* la striscia del prodotto appena tolto (BL02, Figma 2037:8742): card a tutta larghezza come le altre, foto 50px sbiadita, due pulsanti affiancati */
+.prodotto:has(.prodotto__tolto) { display: block; margin: 0 calc(-1 * var(--space-3)); padding: var(--space-3); background: var(--color-bg); }
+.prodotto__tolto { display: flex; flex-direction: column; gap: var(--space-3); }
+.prodotto:has(.prodotto__tolto) { overflow: hidden; } /* l'entrata da destra non allarga la pagina */
+.prodotto--entra .prodotto__tolto { animation: striscia-entra var(--duration-base) ease-out; }
+@keyframes striscia-entra { from { opacity: 0; transform: translateX(100%); } }
+cr-prodotto .prodotto__tolto .prodotto__foto { width: 50px; height: 50px; opacity: 0.5; }
+.prodotto__tolto-nome { text-decoration: line-through; }
+.prodotto__tolto-gesti { display: flex; gap: 14px; }
+.prodotto__tolto-gesti .btn { white-space: nowrap; }
+.prodotto__tolto-gesti .btn:first-child { flex: 1; }
 cr-prodotto .prezzo__cent, cr-scelta-sostituto .prezzo__cent { font-size: inherit; } /* nel Figma i centesimi sono grandi come gli euro */
 cr-prodotto .prodotto__info, cr-scelta-sostituto .prodotto__info { flex: 1; }
 .prodotto__unitario { font-size: var(--text-sm); color: var(--color-muted); }
@@ -223,21 +246,21 @@ cr-prodotto .prodotto__info, cr-scelta-sostituto .prodotto__info { flex: 1; }
 .lista__note { display: grid; gap: var(--space-2); }
 .lista__note[hidden] { display: none; }
 
-/* --- <cr-tolti> (SP02 R7, R10) --- */
+/* --- <cr-tolti> (SP02 R7, R10; BL16): il link "Tolti (N)" apre una sheet con i prodotti tolti, come nel layout dell'autrice (16/12) --- */
 cr-tolti { display: block; margin: var(--space-4) 0; }
 cr-tolti[hidden] { display: none; }
-.tolti__lista { list-style: none; margin: 0; padding: 0; }
-.tolti__lista li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) 0;
-  border-bottom: 1px solid var(--color-border);
-}
-.tolti__nome { color: var(--color-muted); text-decoration: line-through; }
-.tolti__gesti { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
-.tolti__gesti .btn { white-space: nowrap; flex-shrink: 0; }
+.tolti__apri { padding: var(--space-2) 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.sheet--tolti { scrollbar-width: none; }
+.sheet--tolti::-webkit-scrollbar { display: none; }
+.tolti__titolo { margin: var(--space-3) 0; font-size: var(--text-md); text-transform: none; }
+.tolti__lista { list-style: none; margin: 0 calc(-1 * var(--space-3)); padding: 0; }
+.tolto { display: grid; grid-template-columns: 64px 1fr; gap: var(--space-2) var(--space-3); padding: var(--space-3); border-top: 1px solid var(--color-border); background: var(--color-bg); }
+.tolto:last-child { border-bottom: 1px solid var(--color-border); }
+.tolto__foto { width: 64px; height: 64px; object-fit: contain; border-radius: 4px; }
+.tolto__testo { display: grid; gap: 2px; align-content: start; min-width: 0; }
+.tolto__nome { font-size: var(--text-md); font-weight: 700; color: var(--color-text); text-decoration: line-through; }
+.tolto__unitario { font-size: var(--text-sm); color: var(--color-muted); }
+.tolto__rimetti { grid-column: 1 / -1; justify-self: end; min-height: 44px; padding: 0 20px; text-transform: none; letter-spacing: 0; white-space: nowrap; }
 
 /* --- <cr-minimo> (SP09, M25): barra a pillola, blu notte finché manca, verde quando c'è --- */
 .minimo { display: grid; gap: var(--space-1); margin: var(--space-3) 0; color: var(--color-text); font-size: var(--text-sm); }
@@ -296,6 +319,8 @@ cr-confronto-simile { display: block; }
 .confronto__nome { align-self: stretch; font-size: 0.875rem; font-weight: 700; line-height: 1.5; }
 .confronto__prezzi { display: flex; flex-direction: column; align-self: stretch; margin-top: auto; gap: 1px; }
 .confronto__barrato { font-size: 0.77rem; }
+.confronto__motivo { margin: 0; padding: var(--space-2) var(--space-3) 0; text-align: center; font-size: var(--text-sm); color: var(--color-text); } /* BL18: perché i due prodotti sono simili */
+.confronto__unitario { font-size: var(--text-xs); color: var(--color-muted); } /* BL18: il prezzo al kg o al litro, per confrontarli */
 .confronto .prezzo, .confronto__prezzi .prezzo { font-size: 1.3125rem; }
 .confronto__prezzi .prezzo__cent { font-size: inherit; }
 .confronto__radio { position: absolute; top: 16px; right: 16px; width: 24px; height: 24px; border: 1px solid var(--color-primary); border-radius: 50%; background: var(--color-bg); }
@@ -323,14 +348,25 @@ cr-scelta-sostituto { display: flex; flex-direction: column; min-height: 100%; }
 .voci-card { display: block; margin: var(--space-3) calc(-1 * var(--space-3)) 0; }
 .voci-card[hidden] { display: none; }
 .voci-card > h2 { margin: 0; padding: var(--space-4) var(--space-3) var(--space-3); font-size: var(--text-md); text-transform: none; }
+.aggiungi__risultati .voci-card > h2 { padding-top: var(--space-2); } /* i popolari: titolo più vicino al campo (24 → 8 px) */
 .voci-card__lista { list-style: none; margin: 0; padding: 0; }
-.voce-card { display: flex; align-items: center; gap: var(--space-3); padding: 10px var(--space-3); border-top: 1px solid var(--color-border); background: var(--color-bg); }
+.voce-card { display: grid; grid-template-columns: 56px 1fr auto; gap: var(--space-2) var(--space-3); align-items: start; padding: var(--space-3); border-top: 1px solid var(--color-border); background: var(--color-bg); }
 .voce-card:last-child { border-bottom: 1px solid var(--color-border); }
-.voce-card__foto { width: 48px; height: 48px; flex-shrink: 0; object-fit: contain; border-radius: 4px; }
-.voce-card__nome { flex: 1; min-width: 0; font-size: var(--text-md); }
-.voce-card__scegli { min-height: 40px; padding: 0 20px; font-size: var(--text-md); }
-.voce-card__confermato { min-height: 0; align-self: center; padding: 4px var(--space-2); border: 0; font-size: var(--text-xs); line-height: 1.3; cursor: pointer; }
+.voce-card__foto { width: 56px; height: 56px; object-fit: contain; border-radius: 4px; }
+.voce-card__foto--manca { display: grid; place-items: center; background: var(--color-page); color: var(--color-muted); } /* prodotto non a catalogo: icona al posto della foto */
+.voce-card__foto--manca .icona { width: 1.75rem; height: 1.75rem; }
+.voce-card__testo { min-width: 0; display: grid; gap: 2px; }
+.voce-card__nome { font-size: var(--text-md); }
+.voce-card__nota { font-size: var(--text-sm); color: var(--color-muted); }
+.voce-card__unitario { font-size: var(--text-sm); color: var(--color-muted, #666); }
+.voce-card__badge { justify-self: start; margin-top: 2px; padding: 1px 8px; border-radius: var(--radius-pill); background: var(--color-success-bg); font-size: var(--text-xs); font-weight: 600; color: var(--color-success); } /* "Già a carrello": discreto, non prende il posto del carrello */
+.voce-card__riga { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.voce-card__prezzo { display: grid; color: var(--color-price); font-weight: 700; font-size: var(--text-lg, 1.25rem); }
+.voce-card__prezzo small { font-size: var(--text-xs); font-weight: 400; text-transform: uppercase; color: var(--color-primary); }
+.voce-card__scegli { min-height: 40px; padding: 0 20px; font-size: var(--text-md); margin-left: auto; }
+.voce-card__aggiungi { width: 46px; height: 46px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--color-primary); color: #fff; cursor: pointer; }
+.voce-card__aggiungi .icona { width: 1.4rem; height: 1.4rem; }
 .voce-card__togli { width: 40px; height: 40px; min-height: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--color-page); color: var(--color-primary); cursor: pointer; }
 .voce-card__togli .icona { width: 1.25rem; height: 1.25rem; }
 .voci-card__fine .btn { text-transform: none; letter-spacing: 0; }
-.voci-card__fine { display: grid; gap: 12px; padding: var(--space-4) var(--space-3) 0; }
+.voci-card__fine { margin-top: auto; position: sticky; bottom: 0; z-index: 1; display: grid; gap: 12px; padding: var(--space-4) var(--space-3) max(var(--space-4), var(--safe-bottom)); background: var(--color-bg); }

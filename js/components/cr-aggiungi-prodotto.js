@@ -4,10 +4,10 @@
 // Foto e testo passano dalla revisione delle voci (SP01 R11–R13) [ipotesi]: la foto non viene letta davvero,
 // le voci "lette" vengono da data/foto-lista.json, o da data/foto-ricetta.json se il file scelto ha "ricetta" nel nome.
 // Proprietà `dati` (i dati caricati). esito(testo) mostra il risultato.
-// Emette cr-prodotto-scelto { idProdotto, quantita } (da cr-scelta-prodotti), cr-voci-confermate { voci } e cr-aggiungi-chiusa.
-import { esc } from '../data.js';
+// Emette cr-prodotto-scelto { idProdotto, quantita } (dalla card con il carrello), cr-voci-confermate { voci } e cr-aggiungi-chiusa.
+import { esc, fmt, htmlPrezzo, prezzoUnitario } from '../data.js';
+import { disponibile } from '../cambiamenti.js';
 import { corrispondenti, ultimiAcquisti } from '../lista.js';
-import './cr-scelta-prodotti.js';
 import './cr-voci-card.js';
 
 class CrAggiungiProdotto extends HTMLElement {
@@ -32,7 +32,14 @@ class CrAggiungiProdotto extends HTMLElement {
     revisione.querySelector('button')?.focus();
   }
 
-  esito(testo) { this.querySelector('.avviso').textContent = testo; }
+  esito(testo) {
+    const avviso = this.querySelector('.avviso');
+    avviso.textContent = '';
+    void avviso.offsetWidth; // da vuoto l'avviso è display:none: riparte l'animazione anche se se ne aggiunge un altro subito dopo
+    avviso.textContent = testo;
+    clearTimeout(this.tAvviso);
+    this.tAvviso = setTimeout(() => { avviso.textContent = ''; }, 4000); // come il toast della lista: sparisce da solo
+  }
 
   emit(nome, detail) { this.dispatchEvent(new CustomEvent(nome, { detail, bubbles: true })); }
 
@@ -40,7 +47,7 @@ class CrAggiungiProdotto extends HTMLElement {
     const d = this.dati;
     const t = d.testi.aggiungi;
     const tp = d.testi.prodotto;
-    const titolo = { cerca: t.cercaTitolo, note: t.note, foto: t.foto }[this.modo];
+    const titolo = { cerca: t.cercaTitolo, note: t.note, foto: t.fotoTitolo }[this.modo];
     this.innerHTML = `
       <div class="sheet__testa sheet__testa--pagina">
         <button type="button" class="btn--icona appbar__pulsante" data-chiudi aria-label="${d.testi.app.indietro}"><span class="icona icona--indietro" aria-hidden="true"></span></button>
@@ -48,7 +55,7 @@ class CrAggiungiProdotto extends HTMLElement {
       </div>
       ${this.modo === 'cerca' ? `<form class="cerca" role="search">
         <label for="cerca-catalogo" class="sr-only">${t.cerca}</label>
-        <input id="cerca-catalogo" type="search" autocomplete="off" enterkeyhint="search" placeholder="${t.cercaTitolo}" value="${esc(testo)}">
+        <input id="cerca-catalogo" type="search" autocomplete="off" enterkeyhint="search" placeholder="${t.cercaPlaceholder}" value="${esc(testo)}">
       </form>` : ''}
       <p class="avviso" role="status"></p>
       <div class="aggiungi__risultati"></div>
@@ -61,13 +68,28 @@ class CrAggiungiProdotto extends HTMLElement {
 
     const $ = (s) => this.querySelector(s);
     // i risultati si aggiornano mentre si scrive, senza ridisegnare il campo (resta il fuoco e la tastiera)
+    const badge = `<span class="voce-card__badge">${t.giaACarrello}</span>`;
     const mostraRisultati = (q) => {
       // shortcut: per parole contenute nel nome, come la lista (SP01); basta per i dati mock, non per un catalogo vero
-      const trovati = q ? corrispondenti(q, d.prodotti, ultimiAcquisti(d.ordini)) : [];
       const box = $('.aggiungi__risultati');
-      box.innerHTML = q ? (trovati.length ? '<cr-scelta-prodotti></cr-scelta-prodotti>' : `<p class="lista__vuota">${t.nessuno}</p>`) : '';
-      const scelta = box.querySelector('cr-scelta-prodotti');
-      if (scelta) scelta.dati = { prodotti: trovati, testi: { ...tp, pulsante: t.aggiungi, pulsanteA: t.aggiungiA, nonDisponibile: tp.segnali.nonDisponibile } };
+      // la card di "Incolla una lista", senza Cambia e senza X: solo il carrello (sempre); se il prodotto è già a carrello, un badge discreto sotto il nome
+      const tv = d.testi.vociCard;
+      const aCarrello = this.idACarrello?.() ?? new Set();
+      const card = (p) => `
+          <li class="voce-card" data-id="${p.id}">
+            ${p.foto ? `<img class="voce-card__foto" src="assets/img/${p.foto}" alt="">` : '<span class="voce-card__foto" aria-hidden="true"></span>'}
+            <div class="voce-card__testo"><strong class="voce-card__nome">${esc(p.nome)}</strong><span class="voce-card__unitario">${prezzoUnitario(p.nome, p.prezzo)}</span>${aCarrello.has(p.id) ? badge : ''}</div>
+            <div class="voce-card__riga">
+              <span class="voce-card__prezzo">${htmlPrezzo(p.prezzo)}<small>${tp.prezzoTotale}</small></span>
+              <button type="button" class="voce-card__aggiungi" data-aggiungi-card aria-label="${fmt(tv.aggiungiUna, { voce: p.nome })}"><span class="icona icona--carrello" aria-hidden="true"></span></button>
+            </div>
+          </li>`;
+      // campo vuoto: i più popolari (prova, `popolare` in prodotti.json), prima ancora che si scriva; poi i risultati, mentre si scrive
+      const trovati = q ? corrispondenti(q, d.prodotti, ultimiAcquisti(d.ordini)).filter(disponibile) : this.modo === 'cerca' ? d.prodotti.filter((p) => p.popolare && disponibile(p)).sort((a, b) => a.popolare - b.popolare) : [];
+      box.innerHTML = trovati.length
+        ? `<div class="voci-card">${q ? '' : `<h2>${t.popolari}</h2>`}<ul class="voci-card__lista">${trovati.map(card).join('')}</ul></div>`
+        : q ? `<p class="lista__vuota">${t.nessuno}</p>` : '';
+      box.querySelectorAll('[data-aggiungi-card]').forEach((b) => b.addEventListener('click', () => { this.emit('cr-prodotto-scelto', { idProdotto: b.closest('li').dataset.id, quantita: 1 }); const testo = b.closest('li').querySelector('.voce-card__testo'); if (!testo.querySelector('.voce-card__badge')) testo.insertAdjacentHTML('beforeend', badge); }));
     };
     mostraRisultati(testo);
     $('#cerca-catalogo')?.addEventListener('input', (e) => mostraRisultati(e.target.value.trim()));

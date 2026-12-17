@@ -2,6 +2,7 @@
 // Proprietà `dati` = { spesa, minimo, testi } (testi.carrello: mancaMinimo, minimoRaggiunto). Nessun evento.
 import { formatEuro, fmt } from '../data.js';
 
+const euroTondo = (n) => (Number.isInteger(n) ? `${n} €` : formatEuro(n)); // il minimo intero senza centesimi: "60 €"
 let n = 0; // id unici: la barra compare sia nella lista sia nel riepilogo
 
 class CrMinimo extends HTMLElement {
@@ -13,8 +14,8 @@ class CrMinimo extends HTMLElement {
     this.innerHTML = `
       <progress id="${id}" max="${minimo}" value="${Math.min(spesa, minimo)}"></progress>
       <label for="${id}">${manca
-        ? fmt(testi.mancaMinimo, { importo: formatEuro(minimo - spesa), minimo: formatEuro(minimo) })
-        : fmt(testi.minimoRaggiunto, { minimo: formatEuro(minimo) })}</label>`;
+        ? fmt(testi.mancaMinimo, { importo: formatEuro(minimo - spesa), minimo: euroTondo(minimo) })
+        : fmt(testi.minimoRaggiunto, { minimo: euroTondo(minimo) })}</label>`;
   }
 }
 
