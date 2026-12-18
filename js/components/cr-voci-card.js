@@ -17,13 +17,19 @@ class CrVociCard extends HTMLElement {
     this._dati = dati;
     this._aggiunte = 0; // voci già aggiunte una per una con il carrello della riga
     // proposta = il prodotto disponibile che corrisponde meglio (il comprato più di recente per primo; l'ultimo aggiunto al catalogo con una foto); scelto parte da lì
-    this._voci = voci.map((v) => {
-      const esatti = v === null ? [] : corrispondenti(v, dati.prodotti, acquisti).filter(disponibile);
-      // BL04: senza corrispondenza si propone il più simile; se non c'è nulla di simile, il prodotto non è a catalogo
-      const trovati = esatti.length || v === null ? esatti : simili(v, dati.prodotti, acquisti).filter(disponibile);
-      return { nonLetta: v === null, testo: v ?? dati.testi.vociCard.nonLetta, proposta: trovati.findLast((p) => p.foto) ?? trovati[0], elenco: trovati, simile: !esatti.length && trovati.length > 0, scelto: trovati.length ? (trovati.findLast((p) => p.foto) ?? trovati[0]) : null };
-    });
+    this._acquisti = acquisti;
+    this._voci = voci.map((v) => ({ ...this.risolvi(v), nonLetta: v === null, modificabile: v === null, testo: v ?? dati.testi.vociCard.nonLetta }));
     this.render();
+  }
+
+  // il prodotto che corrisponde a un testo (null = riga non letta)
+  risolvi(testo) {
+    const d = this._dati;
+    const esatti = testo === null ? [] : corrispondenti(testo, d.prodotti, this._acquisti).filter(disponibile);
+    // BL04: senza corrispondenza si propone il più simile; se non c'è nulla di simile, il prodotto non è a catalogo
+    const trovati = esatti.length || testo === null ? esatti : simili(testo, d.prodotti, this._acquisti).filter(disponibile);
+    const scelto = trovati.length ? (trovati.findLast((p) => p.foto) ?? trovati[0]) : null;
+    return { elenco: trovati, simile: !esatti.length && trovati.length > 0, scelto };
   }
 
   emit(nome, detail) { this.dispatchEvent(new CustomEvent(nome, { detail, bubbles: true })); }
@@ -44,7 +50,7 @@ class CrVociCard extends HTMLElement {
           <button type="button" class="voce-card__togli" data-togli aria-label="${fmt(t.togli, { voce: v.testo })}"><span class="icona icona--chiudi" aria-hidden="true"></span></button>
           <div class="voce-card__riga">
             ${p ? `<span class="voce-card__prezzo">${htmlPrezzo(p.prezzo)}<small>${this._dati.testi.prodotto.prezzoTotale}</small></span>` : ''}
-            ${p || v.nonLetta ? `<button type="button" class="btn btn--secondario voce-card__scegli" data-scegli>${p ? t.cambia : t.scegli}</button>` : ''}
+            ${v.modificabile && !p ? `<input class="voce-card__modifica" data-modifica value="${esc(v.bozza ?? '')}" placeholder="${t.scrivi}" aria-label="${fmt(t.scriviEtichetta, { n: i + 1 })}" enterkeyhint="search"><button type="button" class="btn btn--secondario voce-card__scegli" data-cerca>${t.cerca}</button>` : p ? `<button type="button" class="btn btn--secondario voce-card__scegli" data-scegli>${t.cambia}</button>` : ''}
             ${p ? `<button type="button" class="voce-card__aggiungi" data-riga-aggiungi aria-label="${fmt(t.aggiungiUna, { voce: p.nome })}"><span class="icona icona--carrello" aria-hidden="true"></span></button>` : ''}
           </div>
         </li>`;
@@ -56,6 +62,18 @@ class CrVociCard extends HTMLElement {
       <dialog class="sheet sheet--pagina sheet--sostituto" aria-labelledby="titolo-sostituisci"></dialog>`;
 
     this.querySelectorAll('[data-scegli]').forEach((b) => b.addEventListener('click', () => this.apriSheet(Number(b.closest('li').dataset.i))));
+    // riga non letta: si scrive la voce sul posto e si cerca il prodotto, senza aprire la sheet
+    const cerca = (li) => {
+      const i = Number(li.dataset.i);
+      const v = this._voci[i];
+      const testo = li.querySelector('[data-modifica]').value.trim();
+      if (!testo) { li.querySelector('[data-modifica]').focus(); return; }
+      Object.assign(v, this.risolvi(testo), { testo, bozza: testo, nonLetta: false });
+      this.render();
+      (this.querySelector(`li[data-i="${i}"] [data-modifica]`) ?? this.querySelector(`li[data-i="${i}"] button`)).focus({ preventScroll: true });
+    };
+    this.querySelectorAll('[data-cerca]').forEach((b) => b.addEventListener('click', () => cerca(b.closest('li'))));
+    this.querySelectorAll('[data-modifica]').forEach((inp) => inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); cerca(inp.closest('li')); } }));
     this.querySelectorAll('[data-togli]').forEach((b) => b.addEventListener('click', () => {
       this._voci.splice(Number(b.closest('li').dataset.i), 1);
       this.render();

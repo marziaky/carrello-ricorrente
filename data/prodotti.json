@@ -68,5 +68,6 @@
   { "id": "p067", "nome": "Pane in cassetta Cuor di Pane 400 g", "categoria": "dispensa", "prezzo": 2.19, "unita": "confezione", "foto": "pane-in-cassetta.jpeg" },
   { "id": "p068", "nome": "Pane per hamburger American 4 pz", "categoria": "dispensa", "prezzo": 1.89, "unita": "confezione", "foto": "pane-hamburger.jpeg" },
   { "id": "p069", "nome": "Cipolle dorate 1 kg", "categoria": "frutta-verdura", "prezzo": 1.59, "unita": "busta", "foto": "cipolle.jpeg" },
-  { "id": "p070", "nome": "Miele di acacia 400 g", "categoria": "dispensa", "prezzo": 4.49, "unita": "vasetto", "foto": "miele.jpeg" }
+  { "id": "p070", "nome": "Miele di acacia 400 g", "categoria": "dispensa", "prezzo": 4.49, "unita": "vasetto", "foto": "miele.jpeg" },
+  { "id": "p078", "nome": "Gallette di mais Bio Fiorentini 120 g", "categoria": "dispensa", "prezzo": 1.99, "unita": "confezione", "foto": "gallette.jpeg" }
 ]
