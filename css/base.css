@@ -104,7 +104,7 @@ a { color: var(--color-link); font-weight: 600; text-decoration: underline; }
 
 :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
 /* il titolo riceve il fuoco da codice per i lettori di schermo: non è interattivo, niente cornice */
-h1[tabindex="-1"]:focus { outline: none; }
+h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
