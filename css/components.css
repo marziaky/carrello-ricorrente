@@ -295,7 +295,7 @@ cr-tolti[hidden] { display: none; }
 
 /* --- <cr-confronto-simile> (Figma review 4): sheet "Prodotto simile in offerta" --- */
 .confronto__chiudi { display: flex; justify-content: flex-end; padding: var(--space-3) var(--space-3) 0; }
-cr-confronto-simile h2 { margin: 0 0 var(--space-4); text-align: center; font-size: var(--text-lg); text-transform: none; }
+cr-confronto-simile h2 { margin: 0 0 var(--space-2); text-align: center; font-size: var(--text-lg); text-transform: none; }
 cr-confronto-simile { display: block; }
 .confronto__carte { display: flex; justify-content: center; align-items: stretch; gap: var(--space-3); min-height: 288px; padding: var(--space-4) 0; background: var(--color-suggest); } /* le due carte crescono insieme se il nome va a capo */
 .confronto__carta {
@@ -319,7 +319,7 @@ cr-confronto-simile { display: block; }
 .confronto__nome { align-self: stretch; font-size: 0.875rem; font-weight: 700; line-height: 1.5; }
 .confronto__prezzi { display: flex; flex-direction: column; align-self: stretch; margin-top: auto; gap: 1px; }
 .confronto__barrato { font-size: 0.77rem; }
-.confronto__motivo { margin: 0; padding: var(--space-2) var(--space-3) 0; text-align: center; font-size: var(--text-sm); color: var(--color-text); } /* BL18: perché i due prodotti sono simili */
+.confronto__motivo { margin: 0; padding: var(--space-2) var(--space-3); text-align: center; font-size: var(--text-sm); color: var(--color-text); } /* BL18: perché i due prodotti sono simili */
 .confronto__unitario { font-size: var(--text-xs); color: var(--color-muted); } /* BL18: il prezzo al kg o al litro, per confrontarli */
 .confronto .prezzo, .confronto__prezzi .prezzo { font-size: 1.3125rem; }
 .confronto__prezzi .prezzo__cent { font-size: inherit; }
