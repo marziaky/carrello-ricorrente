@@ -35,8 +35,9 @@ loadData()
     testata.testi = t;
     // M03: il carrello conta i prodotti della proposta, più quelli già nel carrello
     const aggiornaConteggio = () => {
-      // come "Hai N prodotti" nel riepilogo: un prodotto non disponibile non si ordina, quindi non conta
-      const n = (stato.propostaPronta ? componiProposta(dati, stato).filter((r) => r.prodotto && disponibile(r.prodotto)).length : 0) + stato.carrello.righe.length;
+      // come "Hai N prodotti" nel riepilogo: contano i pezzi (la quantità), e un prodotto non disponibile non si ordina, quindi non conta
+      const pezzi = (righe) => righe.reduce((s, r) => s + r.quantita, 0);
+      const n = (stato.propostaPronta ? pezzi(componiProposta(dati, stato).filter((r) => r.prodotto && disponibile(r.prodotto))) : 0) + pezzi(stato.carrello.righe);
       testata.conteggio = n;
     };
 

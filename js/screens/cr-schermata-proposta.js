@@ -143,6 +143,7 @@ class CrSchermataProposta extends HTMLElement {
     const righe = (this.righe = componiProposta(this.dati, this.stato));
     const valide = righe.filter((r) => r.prodotto && disponibile(r.prodotto));
     const totale = valide.reduce((sum, r) => sum + r.prodotto.prezzo * r.quantita, 0);
+    const pezzi = valide.reduce((sum, r) => sum + r.quantita, 0); // "Hai N prodotti": i pezzi, come il numero sull'icona del carrello
     const nellaLista = new Set(valide.map((r) => r.prodotto.id));
     const suggeriti = novita(this.dati, this.stato, { tuttiIReparti: true }).filter((n) => !nellaLista.has(n.prodotto.id)).map((n) => n.prodotto);
     const sheet = this.querySelector('[data-sheet="carrello"]');
@@ -154,7 +155,7 @@ class CrSchermataProposta extends HTMLElement {
       <p class="avviso" role="status">${this.esito ?? ''}</p>
       <div class="riepilogo__corpo">
         <div class="riepilogo__totale">
-          <p>${t.hai} <strong>${fmt(t.prodotti, { n: valide.length })}</strong> ${t.nelCarrello}</p>
+          <p>${t.hai} <strong>${fmt(t.prodotti, { n: pezzi })}</strong> ${t.nelCarrello}</p>
           <p class="riepilogo__importo">${t.totale} ${formatEuro(totale)}</p>
         </div>
         <ul class="riepilogo">
