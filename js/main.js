@@ -5,6 +5,7 @@
 crypto.randomUUID ??= () => '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16));
 import { loadData } from './data.js';
 import { componiProposta } from './proposta.js';
+import { disponibile } from './cambiamenti.js';
 import './screens/cr-schermata-spesa-facile.js';
 import './screens/cr-schermata-proposta.js';
 import './screens/cr-schermata-ordine-inviato.js';
@@ -34,7 +35,8 @@ loadData()
     testata.testi = t;
     // M03: il carrello conta i prodotti della proposta, più quelli già nel carrello
     const aggiornaConteggio = () => {
-      const n = (stato.propostaPronta ? componiProposta(dati, stato).filter((r) => r.prodotto).length : 0) + stato.carrello.righe.length;
+      // come "Hai N prodotti" nel riepilogo: un prodotto non disponibile non si ordina, quindi non conta
+      const n = (stato.propostaPronta ? componiProposta(dati, stato).filter((r) => r.prodotto && disponibile(r.prodotto)).length : 0) + stato.carrello.righe.length;
       testata.conteggio = n;
     };
 
