@@ -53,6 +53,8 @@ loadData()
       schermata.da = da;
       contenuto.replaceChildren(schermata);
       // sulla pagina iniziale la freccia porterebbe alla home Esselunga, che il prototipo non ha
+      // prova: la schermata ponte dell'ordine inviato è a pagina intera, come una splash, senza testata
+      root.querySelector('header').hidden = nome === 'ordine-inviato';
       testata.toggleAttribute('senza-indietro', nome === 'spesa-facile');
       // review 2: "Spesa Facile" solo sulla pagina iniziale, poi la testata dice "Carrello"
       testata.titolo = nome === 'spesa-facile' ? t.titolo : t.titoloCarrello;
