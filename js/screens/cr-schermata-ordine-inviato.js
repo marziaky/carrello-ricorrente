@@ -1,4 +1,4 @@
-// PROVA (?ponte): la schermata ponte dopo "Consegna e pagamento". Pagamento e consegna non sono progettati (fuori focus): qui l'ordine è
+// La schermata ponte dopo "Consegna e pagamento". Pagamento e consegna non sono progettati (fuori focus): qui l'ordine è
 // inviato e si dice fino a quando si può integrare (SP10 R3, modifiche.md M31). "Aggiungi un prodotto" riporta alla lista con la ricerca aperta.
 // Proprietà `dati` e `stato`. Emette cr-vai.
 import { formatEuro, fmt } from '../data.js';

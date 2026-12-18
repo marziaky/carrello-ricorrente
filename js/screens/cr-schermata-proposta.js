@@ -198,8 +198,8 @@ class CrSchermataProposta extends HTMLElement {
       inviaOrdine(this.stato, this.dati.prodotti);
       this.esito = t.inviato;
       sheet.close();
-      // PROVA: con ?ponte la schermata ponte dell'ordine inviato prima della lista
-      if (new URLSearchParams(location.search).has('ponte')) this.dispatchEvent(new CustomEvent('cr-vai', { detail: { schermata: 'ordine-inviato' }, bubbles: true }));
+      // dopo l'invio, la schermata ponte dell'ordine inviato (con il limite per integrare) prima della lista
+      this.dispatchEvent(new CustomEvent('cr-vai', { detail: { schermata: 'ordine-inviato' }, bubbles: true }));
     });
     if (!sheet.open) sheet.showModal();
     $('h2').focus();
@@ -326,7 +326,7 @@ class CrSchermataProposta extends HTMLElement {
       aggiungi.apri(modo, opzioni);
     };
     this.querySelectorAll('[data-aggiungi]').forEach((b) => b.addEventListener('click', () => apriAggiungi(b.dataset.aggiungi)));
-    if (this.stato.apriRicerca) { this.stato.apriRicerca = false; apriAggiungi('cerca'); } // dalla schermata ponte (PROVA ?ponte)
+    if (this.stato.apriRicerca) { this.stato.apriRicerca = false; apriAggiungi('cerca'); } // dalla schermata ponte
     // toccando la barra (o scrivendoci da tastiera) si apre subito la sheet di ricerca, con il fuoco nel suo campo:
     // la tastiera resta aperta e i risultati arrivano mentre si scrive. Non su focus: alla chiusura della sheet
     // il fuoco torna qui e la riaprirebbe.

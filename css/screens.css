@@ -83,7 +83,7 @@
   color: var(--color-text);
 }
 .intro__immagine img { width: 80%; height: auto; }
-.intro__immagine .icona { width: 5rem; height: 5rem; } /* spunta della schermata ponte (PROVA ?ponte) */
+.intro__immagine .icona { width: 5rem; height: 5rem; } /* spunta della schermata ponte */
 .intro .btn { align-self: stretch; }
 
 /* --- La tua lista pronta (SP02): reparti già aperti (M15) --- */
